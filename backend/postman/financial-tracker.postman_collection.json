@@ -1,0 +1,28 @@
+{
+  "info": { "name": "DompetKu API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "base", "value": "http://localhost:8000/api" }, { "key": "token", "value": "" }],
+  "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+  "item": [
+    { "name": "Login", "auth": { "type": "noauth" },
+      "event": [{ "listen": "test", "script": { "exec": ["const j = pm.response.json();", "pm.test('200', () => pm.response.to.have.status(200));", "pm.collectionVariables.set('token', j.token);"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/auth/login",
+        "body": { "mode": "raw", "raw": "{\"email\":\"demo@example.com\",\"password\":\"password\"}" } } },
+    { "name": "List wallets", "request": { "method": "GET", "url": "{{base}}/wallets" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));", "pm.test('array', () => pm.expect(pm.response.json()).to.be.an('array'));"] } }] },
+    { "name": "Create wallet", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/wallets",
+        "body": { "mode": "raw", "raw": "{\"name\":\"OVO\",\"type\":\"ewallet\",\"initial_balance\":50000}" } } },
+    { "name": "List categories", "request": { "method": "GET", "url": "{{base}}/categories" } },
+    { "name": "List transactions (filter)", "request": { "method": "GET", "url": "{{base}}/transactions?type=expense&from=2026-12-01" } },
+    { "name": "Create transaction (multipart)", "request": { "method": "POST", "url": "{{base}}/transactions",
+        "body": { "mode": "formdata", "formdata": [
+          { "key": "type", "value": "expense", "type": "text" }, { "key": "amount", "value": "25000", "type": "text" },
+          { "key": "trx_date", "value": "2026-12-10", "type": "text" }, { "key": "wallet_id", "value": "1", "type": "text" },
+          { "key": "category_id", "value": "1", "type": "text" }, { "key": "receipt", "type": "file", "src": [] } ] } } },
+    { "name": "Create transaction invalid (422)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/transactions",
+        "body": { "mode": "raw", "raw": "{\"type\":\"expense\",\"amount\":-1}" } },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('422', () => pm.response.to.have.status(422));"] } }] },
+    { "name": "Summary", "request": { "method": "GET", "url": "{{base}}/summary?month=2026-12" } },
+    { "name": "Unauthorized (401)", "auth": { "type": "noauth" }, "request": { "method": "GET", "url": "{{base}}/wallets" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('401', () => pm.response.to.have.status(401));"] } }] }
+  ]
+}
