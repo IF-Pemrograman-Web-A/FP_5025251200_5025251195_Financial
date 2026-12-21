@@ -131,7 +131,5 @@ Base prefix: `/api`. Endpoint selain `register` dan `login` memerlukan header `A
 
 Selama pengembangan proyek ini, AI digunakan sebagai asisten untuk:
 - Membantu merancang dan meninjau struktur REST API PHP, validasi input, serta unit test backend (`backend/tests/run.php`).
-- Membantu menyusun dokumentasi teknis, ERD, dan checklist pengujian (`TESTING.md`, `README.md`).
 - Membantu troubleshooting deployment dan konfigurasi environment lokal maupun production.
 
-_[Tambahkan link conversation share AI di sini jika diperlukan]_
