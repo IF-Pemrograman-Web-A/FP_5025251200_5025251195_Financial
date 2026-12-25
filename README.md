@@ -3,7 +3,7 @@
 Aplikasi pencatatan keuangan pribadi berbasis web (**Topik T3 · Financial Tracker**) dengan konsep *satu akun, banyak dompet*. Pengguna dapat mengelola berbagai dompet (`cash`, `bank`, `ewallet`), kategori pemasukan dan pengeluaran, mencatat transaksi lengkap dengan filter serta lampiran foto struk, dan memantau ringkasan keuangan bulanan melalui grafik.
 
 - **URL Production (HTTPS):** https://mywallet.gt.tc/
-- **Video Demo (<= 5 menit):** _[Tambahkan link video demo di sini]_
+- **Video Demo (<= 5 menit):** https://drive.google.com/drive/folders/19zcUOjfJ2VFH619gz5egHV_mh0iomsuo?usp=sharing
 - **Hasil Pengujian:** Lihat [TESTING.md](TESTING.md)
 
 ---
